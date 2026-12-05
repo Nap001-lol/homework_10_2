@@ -52,7 +52,7 @@ def transaction_amount(transactions_all: list[dict]) -> dict[str, float]:
         currency = amount_data.get("currency", {}).get("code")
         try:
             amount = float(amount_data.get("amount", 0))
-        except (ValueError, TypeError):
+        except ValueError, TypeError:
             logger.warning(f"Некорректная сумма в транзакции: {amount_data}")
             continue
 

@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
 # Создаем хендлер для файла
-file_handler = logging.FileHandler(LOG_DIR / 'masks.log', mode="w", encoding="utf-8")
+file_handler = logging.FileHandler(LOG_DIR / "masks.log", mode="w", encoding="utf-8")
 
 # Создаем форматер для файла
 formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
