@@ -99,7 +99,7 @@ def main() -> None:
         filter_data = services.process_bank_search(filter_data, word)
 
     if not filter_data:
-        print("Не найдено ни одной транзакции, подходящей од ваши условия фильтрации")
+        print("Не найдено ни одной транзакции, подходящей под ваши условия фильтрации")
     else:
         print("Распечатываю итоговый список транзакций...")
         _final_question(filter_data)

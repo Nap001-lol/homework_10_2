@@ -1,4 +1,5 @@
 import re
+from collections import Counter
 
 
 def process_bank_search(data: list[dict], search: str) -> list[dict]:
@@ -14,13 +15,14 @@ def process_bank_operations(data: list[dict], categories: list[str]) -> dict[str
     """Функция, которая принимает список словарей с данными о банковских операциях и список категорий операций,
     а возвращает словарь, в котором ключи — это названия категорий, а значения — это количество операций
     в каждой категории."""
-    result = {x: 0 for x in categories}
-    for operation in data:
-        desc = str(operation.get("description", ""))
-        for x in categories:
-            if re.search(re.escape(x), desc, re.IGNORECASE):
-                result[x] += 1
-                break
+    descriptions = [str(op.get("description", "")) for op in data]
+
+    result = {}
+    for category in categories:
+
+        count = sum(1 for desc in descriptions if re.search(re.escape(category), desc, re.IGNORECASE))
+        result[category] = count
+
     return result
 
 

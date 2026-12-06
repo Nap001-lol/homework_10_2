@@ -83,7 +83,7 @@ def df_transactions_xlsx(file_path: str = DEFAULT_XLSX) -> list[dict]:
             }
             formatted_records.append(formatted_row)
 
-        logger.info(f"Успешно прочитан CSV: {file_path}. Строк: {len(data)}")
+        logger.info(f"Успешно прочитан excel: {file_path}. Строк: {len(data)}")
         return formatted_records
 
     except FileNotFoundError:
